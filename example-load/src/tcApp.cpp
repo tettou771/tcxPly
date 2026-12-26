@@ -104,8 +104,9 @@ void tcApp::loadFile(const std::string& path) {
                 << (dropped.getMode() == PrimitiveMode::Points ? "points" : "mesh");
 }
 
-void tcApp::filesDropped(const std::vector<std::string>& files) {
-    for (const auto& f : files) {
+void tcApp::filesDropped(const std::vector<std::filesystem::path>& files) {
+    for (const auto& file : files) {
+        std::string f = file.string();
         std::string ext = getFileExtension(f);
         std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
         if (ext == "ply") { loadFile(f); break; }
