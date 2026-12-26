@@ -17,7 +17,7 @@ public:
     void update() override;
     void draw() override;
     void keyPressed(int key) override;
-    void filesDropped(const std::vector<std::string>& files) override;
+    void filesDropped(const std::vector<std::filesystem::path>& files) override;
 
     enum class RenderMode { Face, Wireframe, Dots };
 
